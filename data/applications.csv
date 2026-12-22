@@ -1,0 +1,21 @@
+applicant_id,full_name,dob,pan,phone,monthly_income,loan_amount,tenure_months,interest_rate_pct,product_requested,is_showcase,scenario_tag
+APP001,Meena Krishnan,1995-03-18,ABCDE1001A,9876500001,45000,100000,24,18,Personal Loan,true,No existing loans (Eligible)
+APP002,Ravi Kumar,1990-06-12,ABCDE1002B,9876500002,50000,200000,24,24,Personal Loan,true,Too many active loans (Refer)
+APP003,Arjun Reddy,1988-11-25,ABCDE1003C,9876500003,40000,100000,24,24,Personal Loan,true,Debt & EMI share over limit (Not eligible)
+APP004,Priya Nair,1993-02-09,ABCDE1004D,9876500004,55000,150000,24,18,Personal Loan,true,Duplicate removed across bureau & internal (Eligible)
+APP005,Karthik Subramanian,1992-07-14,,9876500005,48000,120000,24,20,Personal Loan,true,Missing PAN + name-only match (Refer)
+APP006,Suresh Nair,1987-04-03,ABCDE1006F,9876500006,52000,100000,18,18,Personal Loan,false,Name typo matched by PAN
+APP007,Kavita Devi,1991-09-21,ABCDE1007G,9876500007,50000,100000,24,18,Personal Loan,false,Closed loans ignored
+APP008,Deepak Verma,1989-12-30,ABCDE1008H,9876500008,60000,120000,24,16,Personal Loan,false,Closed name-only loan ignored
+APP009,Rohan Mehta,1990-01-17,ABCDE1009J,9876500009,55000,100000,24,18,Personal Loan,false,Overdue loan DPD > 30
+APP010,Ananya Iyer,1994-08-05,ABCDE1010K,9876500010,50000,100000,24,18,Personal Loan,false,Mild overdue DPD <= 30 warning
+APP011,Vikram Das,1986-05-19,ABCDE1011L,9876500011,0,100000,24,20,Personal Loan,false,Zero income validation
+APP012,Neha Sharma,1996-10-11,ABCDE1012M,9876500012,35000,60000,12,0,Consumer Durable,false,Zero-percent interest promo loan
+APP013,Imran Khan,1989-03-27,ABCDE1013N,9876500013,58000,120000,24,18,Personal Loan,false,Masked account XXXX4321 duplicate
+APP014,Sunita Rao,1992-06-08,ABCDE1014P,9876500014,62000,100000,24,18,Personal Loan,false,Masked account collision manual review
+APP015,Manoj Kumar,1985-07-22,ABCDE1015Q,9876500015,65000,100000,24,18,Personal Loan,false,Missing account number fallback dedup
+APP016,Pooja Patel,1993-11-15,ABCDE1016R,9876500016,54000,120000,24,18,Personal Loan,false,Conflicting balance internal priority
+APP017,Aravind Swamy,1984-02-28,ABCDE1017S,9876500017,42000,150000,24,24,Personal Loan,false,Multi-rule failure precedence
+APP018,Divya Menon,1991-04-14,ABCDE1018T,9876500018,60000,120000,24,0,Consumer Durable,false,Exact boundary limits pass
+APP019,Sanjay Gupta,1987-09-09,ABCDE1019U,9876500019,70000,100000,24,18,Personal Loan,false,Multi-branch internal loans
+APP020,Farah Siddiqui,1993-01-23,ABCDE1020V,9876500020,55000,100000,24,18,Personal Loan,false,Missing EMI credit card & settled flag

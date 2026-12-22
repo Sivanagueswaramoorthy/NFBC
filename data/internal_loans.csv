@@ -1,0 +1,7 @@
+name,pan,phone,dob,lender_name,account_number,loan_type,sanctioned_amount,outstanding_amount,monthly_emi,loan_status,days_past_due,opening_date,as_of_date,branch,product
+Ravi Kumar,ABCDE1002B,9876500002,1990-06-12,Our branch,RB303,Personal Loan,100000,80000,4000,active,0,2025-08-01,2026-12-18,Chennai Central,Small Personal Loan
+Priya Nair,ABCDE1004D,9876500004,1993-02-09,Our branch,CL606,Personal Loan,120000,90000,4200,active,0,2025-08-20,2026-12-19,Coimbatore,Express Personal Loan
+Pooja Patel,ABCDE1016R,9876500016,1993-11-15,Team04 NBFC,LN901,Personal Loan,110000,70000,3100,active,0,2025-04-01,2026-12-15,Ahmedabad,Salaried Personal Loan
+Sanjay Gupta,ABCDE1019U,9876500019,1987-09-09,Branch 01,SG1901,Personal Loan,90000,50000,2500,active,0,2025-01-10,2026-12-18,Mumbai North,Personal Loan
+Sanjay Gupta,ABCDE1019U,9876500019,1987-09-09,Branch 02,SG1902,Consumer Durable,60000,40000,2000,active,0,2025-06-15,2026-12-18,Mumbai South,CD Loan
+Sanjay Gupta,ABCDE1019U,9876500019,1987-09-09,Branch 03,SG1903,Two-Wheeler Loan,100000,75000,3500,active,0,2025-09-20,2026-12-18,Thane,Two-Wheeler Loan

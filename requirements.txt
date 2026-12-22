@@ -1,0 +1,6 @@
+# Core UC7 engine, LLM HTTP adapter, Audit SQLite store, REST API, and Workbench UI
+# run purely on Python standard library (zero mandatory installs, Python 3.15 ready).
+
+# Optional enhancements:
+# rapidfuzz>=3.9.0
+# pytest>=8.0.0

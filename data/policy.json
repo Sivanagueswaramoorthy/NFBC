@@ -1,0 +1,22 @@
+{
+  "policy_version": "sample-v1",
+  "max_total_debt": 500000,
+  "max_emi_share_pct": 50.0,
+  "max_active_loans": 3,
+  "max_dpd_allowed": 30,
+  "overdue_gt_limit_flag": "Refer",
+  "missing_emi_flag": "Refer",
+  "fuzzy_name_threshold": 0.80,
+  "masked_amount_tolerance_pct": 0.05,
+  "lender_aliases": {
+    "our branch": "our_company",
+    "our company": "our_company",
+    "team04 nbfc": "our_company",
+    "team 04 nbfc": "our_company",
+    "branch 01": "our_company",
+    "branch 02": "our_company",
+    "branch 03": "our_company",
+    "our nbfc": "our_company",
+    "our company nbfc": "our_company"
+  }
+}

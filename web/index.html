@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Team 04 · UC7 Multi-Lending Exposure Check</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Sidebar: Applicant Queue -->
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark">UC7</div>
+        <div>
+          <h1>Exposure Check</h1>
+          <p>Team 04 · NBFC Co-Pilot</p>
+        </div>
+      </div>
+
+      <div class="search-box">
+        <input id="searchInput" type="text" placeholder="Search name, ID, scenario..." />
+      </div>
+
+      <div class="filter-pills" id="filterPills">
+        <button class="pill active" data-filter="all">All</button>
+        <button class="pill" data-filter="showcase">Showcase</button>
+        <button class="pill" data-filter="Eligible">Eligible</button>
+        <button class="pill" data-filter="Refer">Refer</button>
+        <button class="pill" data-filter="Not eligible">Not eligible</button>
+      </div>
+
+      <div class="applicant-list" id="applicantList"></div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="main-area">
+      <!-- Top Bar & KPIs -->
+      <header class="topbar">
+        <div class="kpi-strip" id="kpiStrip">
+          <div class="kpi-card"><span>Flag rate</span><strong id="kpiFlagRate">—</strong></div>
+          <div class="kpi-card"><span>Duplicates caught</span><strong id="kpiDups">—</strong></div>
+          <div class="kpi-card"><span>Manual review</span><strong id="kpiManual">—</strong></div>
+          <div class="kpi-card"><span>Agreement</span><strong id="kpiAgreement">—</strong></div>
+          <div class="kpi-card"><span>LLM faithfulness</span><strong id="kpiFaith">—</strong></div>
+        </div>
+        <div class="top-actions">
+          <span class="provider-badge" id="providerBadge">LLM: loading...</span>
+          <button class="btn btn-ghost" id="btnAuditLog">Audit Log</button>
+          <button class="btn btn-ghost" id="btnExportJson">UC1 JSON</button>
+        </div>
+      </header>
+
+      <!-- Scrollable Content -->
+      <main class="content" id="mainContent">
+        <section class="hero-card" id="applicantHeader">
+          <div class="hero-left">
+            <div class="hero-title-row">
+              <h2 id="appName">Select an applicant</h2>
+              <span class="badge" id="flagBadge">—</span>
+              <span class="scenario-chip" id="scenarioChip"></span>
+            </div>
+            <div class="hero-meta" id="appMeta"></div>
+            <div class="warnings-bar" id="warningsBar"></div>
+          </div>
+          <div class="hero-right">
+            <div class="decision-stamp" id="latestDecisionBox" hidden></div>
+          </div>
+        </section>
+
+        <!-- Primary Grid: Exposure + Workflow + Limits -->
+        <div class="grid-main">
+          <!-- Left Column: Exposure + Checks + Loans -->
+          <div class="col-left">
+            <section class="card">
+              <div class="card-head">
+                <h3>Exposure Summary</h3>
+                <span class="sub" id="policyVersionLabel">sample-v1</span>
+              </div>
+              <div class="metrics-grid" id="metricsGrid"></div>
+              <div class="bars-wrap" id="limitBars"></div>
+            </section>
+
+            <section class="card">
+              <div class="card-head">
+                <h3>Policy Limit Checks</h3>
+                <span class="sub">Precedence: Not eligible &gt; Refer &gt; Eligible</span>
+              </div>
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Check</th>
+                    <th>After New Loan</th>
+                    <th>Policy Limit</th>
+                    <th>Result</th>
+                  </tr>
+                </thead>
+                <tbody id="checksBody"></tbody>
+              </table>
+              <div class="reasons-list" id="reasonsList"></div>
+            </section>
+
+            <section class="card">
+              <div class="card-head">
+                <h3>Loan Records Audit Trail</h3>
+                <span class="sub" id="loansCountLabel">0 records</span>
+              </div>
+              <div class="table-scroll">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Source</th>
+                      <th>Lender / Account</th>
+                      <th>Type &amp; Branch</th>
+                      <th>Outstanding</th>
+                      <th>EMI</th>
+                      <th>Status / DPD</th>
+                      <th>Match</th>
+                      <th>Disposition</th>
+                    </tr>
+                  </thead>
+                  <tbody id="loansBody"></tbody>
+                </table>
+              </div>
+            </section>
+          </div>
+
+          <!-- Right Column: Workflow + Policy Controls + LLM Co-Pilot -->
+          <div class="col-right">
+            <section class="card llm-card">
+              <div class="card-head">
+                <h3>AI Exposure Memo &amp; Co-Pilot</h3>
+                <span class="verify-badge" id="verifyBadge">✓ Numbers Verified</span>
+              </div>
+              <p class="memo-text" id="memoText"></p>
+              <div class="quick-prompts" id="quickPrompts">
+                <button class="chip-btn" data-q="Why did this applicant get this flag?">Why this flag?</button>
+                <button class="chip-btn" data-q="What maximum loan keeps EMI share under 50%?">Max affordable loan?</button>
+                <button class="chip-btn" data-q="Explain any duplicate loans removed.">Duplicates?</button>
+                <button class="chip-btn" data-q="Are there manual review records?">Manual reviews?</button>
+                <button class="chip-btn" data-q="Any overdue or derogatory accounts?">Overdue / DPD?</button>
+              </div>
+              <div class="chat-log" id="chatLog"></div>
+              <form class="chat-form" id="chatForm">
+                <input id="chatInput" type="text" placeholder="Ask about this borrower's exposure..." />
+                <button class="btn btn-primary" type="submit">Ask</button>
+              </form>
+            </section>
+
+            <section class="card">
+              <div class="card-head">
+                <h3>Adjustable Policy Limits</h3>
+                <button class="btn-link" id="btnResetPolicy">Reset defaults</button>
+              </div>
+              <div class="policy-form">
+                <label>
+                  <span>Max total debt (₹)</span>
+                  <input id="limDebt" type="number" step="10000" min="0" />
+                </label>
+                <label>
+                  <span>Max EMI share (%)</span>
+                  <input id="limEmi" type="number" step="1" min="1" max="100" />
+                </label>
+                <label>
+                  <span>Max active loans</span>
+                  <input id="limLoans" type="number" step="1" min="1" max="20" />
+                </label>
+                <label>
+                  <span>Max DPD allowed</span>
+                  <input id="limDpd" type="number" step="5" min="0" max="180" />
+                </label>
+                <label>
+                  <span>DPD &gt; limit action</span>
+                  <select id="limOverdueFlag">
+                    <option value="Refer">Refer (manual review)</option>
+                    <option value="Not eligible">Not eligible (hard stop)</option>
+                  </select>
+                </label>
+                <button class="btn btn-secondary" id="btnApplyPolicy" type="button">Re-run Exposure Check</button>
+              </div>
+            </section>
+
+            <section class="card">
+              <div class="card-head">
+                <h3>Live Workflow Trace</h3>
+                <span class="sub">UC7 Flowchart</span>
+              </div>
+              <div class="workflow-trace" id="workflowTrace"></div>
+            </section>
+          </div>
+        </div>
+      </main>
+
+      <!-- Bottom Human-in-the-Loop Action Bar -->
+      <footer class="action-bar">
+        <div class="action-note">
+          <strong>Human in the Loop:</strong> Module only recommends. Final decision is logged immutably.
+        </div>
+        <div class="action-controls">
+          <input id="reviewerInput" type="text" placeholder="Reviewer name" value="Underwriter" />
+          <input id="notesInput" type="text" placeholder="Decision rationale / notes..." />
+          <button class="btn btn-approve" data-decision="Approve">Approve</button>
+          <button class="btn btn-refer" data-decision="Refer">Refer</button>
+          <button class="btn btn-reject" data-decision="Reject">Reject</button>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <!-- Modal for UC1 JSON / Audit Log -->
+  <div class="modal-backdrop" id="modalBackdrop" hidden>
+    <div class="modal">
+      <div class="modal-head">
+        <h3 id="modalTitle">Details</h3>
+        <button class="btn btn-ghost" id="btnCloseModal">Close</button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" hidden></div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
